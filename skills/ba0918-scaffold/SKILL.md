@@ -97,16 +97,12 @@ exists so the router can be regenerated freely.
 search looked in the wrong place. Always state the locations searched so the reader can tell
 which.
 
-**Claude Code reads the router without a shim when its loading conditions permit it.** Native
-`AGENTS.md` support starts at v2.1.277. By default, any of the three project instruction files
-listed above suppresses that fallback, including files outside the repository. User-scope and
-managed `CLAUDE.md` files and `.claude/rules/` do not suppress it. Account for the active Project
-instructions setting: `claude-md-and-agents-md` loads both, while `claude-md` needs an import
-and `managed-only` does not load the project router at startup. A prose mention of `AGENTS.md`
-is not an import; resolve import paths relative to the importing file and check that they reach
-this router. For older Claude Code or sessions without native support, users must manually
-create a `CLAUDE.md` beside `AGENTS.md` containing `@AGENTS.md`, including on new setups. An
-existing working import can stay; the scaffold leaves all Claude instruction files alone.
+**Claude Code reads the router without a shim when its loading conditions permit it.** Those
+conditions — the version where native `AGENTS.md` support starts, which instruction files
+suppress it, and the Project instructions setting — are facts about one tool that change with its
+releases. Read `references/claude-code-loading.md` when checking whether a Claude Code session
+reaches the router. Whatever the check finds, the scaffold leaves all Claude instruction files
+alone.
 
 **Skills without routing metadata are not omissions.** A skill that fires from its description is
 deliberately outside the table. Adding it as a row would make it mandatory, which is a change of

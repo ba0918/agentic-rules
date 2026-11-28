@@ -35,6 +35,10 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
   outright. A row may also be updated on an explicit user decision, recorded in Evidence as
   unmeasured until a measurement replaces it; previously only a measured failure or improvement
   justified an update. A table that satisfied the old rules still satisfies the new ones.
+- `ba0918-scaffold` moves what it states about Claude Code's loading of `AGENTS.md` — the
+  version where native support starts, which files suppress it, the Project instructions
+  setting — from `SKILL.md` to `references/claude-code-loading.md`, with the date they were last
+  checked against Claude Code's documentation. The scaffold's behaviour is unchanged.
 
 ## [0.20.0] - 2026-10-20
 
