@@ -38,7 +38,7 @@ docs/
   plans/           implementation plans, one plan per file
   guides/          how-to guides people follow step by step
   notes/           findings worth sharing that do not yet belong to another kind
-.agents/scratch/   session-local working notes; ignored, never committed
+.agents/tmp/       session-local working notes; ignored, never committed
 ```
 
 - Put every document in exactly one of these kinds.
@@ -67,8 +67,8 @@ docs/
 - Give each document one topic: an ADR one decision, a plan one branch of work, a record one
   discussion.
 - Do not turn into a document what ends with the conversation: working lists, logs of attempts,
-  summaries of the session. Keep them in `.agents/scratch/` if the session needs them.
-- Exclude `.agents/scratch/` itself in the repository's ignore file. Do not widen the exclusion
+  summaries of the session. Keep them in `.agents/tmp/` if the session needs them.
+- Exclude `.agents/tmp/` itself in the repository's ignore file. Do not widen the exclusion
   to the whole `.agents/` directory: tools keep tracked files under it, such as installed skills,
   and new files there would silently drop out of ordinary commits. A project that already ignores
   all of `.agents/` on purpose is covered as it is.

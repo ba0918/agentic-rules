@@ -21,6 +21,10 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
   restate rule procedures (the search ladder's rungs, the conditions for creating a tag, how
   review verdicts are aggregated). They name the subject instead. The rules in the bodies are
   unchanged; only the text an agent reads when deciding whether to load the skill is shorter.
+- **BREAKING** `ba0918-documents` names `.agents/tmp/` as the place for session-local working
+  notes, where it named `.agents/scratch/`. A project that ignores only `.agents/scratch/` has to
+  ignore `.agents/tmp/` instead and keep its working notes there; a project that ignores all of
+  `.agents/` needs no change.
 
 ## [0.20.0] - 2026-10-20
 
