@@ -1,6 +1,6 @@
 ---
 name: ba0918-reuse
-description: "Reuse-before-build discipline — decompose a task into independently decidable layers before choosing an implementation approach, search each layer for an existing solution along a fixed ladder from 'is this layer needed at all' through the codebase, the standard library, the platform, installed dependencies and ecosystem staples down to minimal self-implementation, and record adopt-or-build with a one-line reason per layer; the record is judged, never the verdict. Use before deciding how to implement something new or how to rework an existing part. 日本語キーワード: 車輪の再発明 再利用 既存ライブラリ 探索 依存選定 自作 層分解 設計判断"
+description: "Reuse before build: layer decomposition, search ladder, adopt-or-build records. Use before deciding how to implement something new or how to rework an existing part. 日本語キーワード: 車輪の再発明 再利用 既存ライブラリ 探索 依存選定 自作 層分解 設計判断"
 metadata:
   ba0918-routing: required:design
 ---

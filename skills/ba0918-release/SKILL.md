@@ -1,6 +1,6 @@
 ---
 name: ba0918-release
-description: "Release discipline — keeping the version in exactly one canonical location, bumping it whenever a release carries a user-visible change, marking a change of meaning as breaking, writing changelog entries that read without the session behind them, and issuing a tag with every release: created only after the project's checks pass, issued as one operation with the version heading and the comparison link, and never moved or reused once published — a published release is fixed by releasing a new version. Use when bumping a version, preparing or cutting a release, tagging, deciding whether a change is breaking, or adding a changelog entry. 日本語キーワード: リリース bump バージョン 版 タグ changelog 変更履歴 破壊的変更 配信"
+description: "Release discipline — keeping the version in exactly one canonical location, bumping it whenever a release carries a user-visible change, marking a change of meaning as breaking, writing changelog entries that read without the session behind them, and tagging and tag immutability. Use when bumping a version, preparing or cutting a release, tagging, deciding whether a change is breaking, or adding a changelog entry. 日本語キーワード: リリース bump バージョン 版 タグ changelog 変更履歴 破壊的変更 配信"
 metadata:
   ba0918-routing: required:release
 ---

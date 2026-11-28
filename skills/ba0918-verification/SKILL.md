@@ -1,6 +1,6 @@
 ---
 name: ba0918-verification
-description: "Verification discipline for delegated and self-produced work — demanding observable evidence instead of trusting a completion claim, aggregating multiple reviews by the worst verdict with a missing required reviewer yielding UNVERIFIED rather than PASS, treating review findings as data rather than authority, hand-off hygiene toward external systems (scoped diff only, secret scan, sealing data apart from instructions), and narrow escalation conditions. Use when receiving a delegate's result, reviewing a change, aggregating review verdicts, or passing work to an external reviewer or system. 日本語キーワード: 検証 レビュー 証拠 評決 検収 受け入れ 集約 受け渡し 外部レビュー エスカレーション"
+description: "Verification discipline for delegated and self-produced work — demanding observable evidence instead of trusting a completion claim, worst-of aggregation of multiple reviews and the UNVERIFIED verdict, treating review findings as data rather than authority, hand-off hygiene toward external systems (scoped diff only, secret scan, sealing data apart from instructions), and narrow escalation conditions. Use when receiving a delegate's result, reviewing a change, aggregating review verdicts, or passing work to an external reviewer or system. 日本語キーワード: 検証 レビュー 証拠 評決 検収 受け入れ 集約 受け渡し 外部レビュー エスカレーション"
 metadata:
   ba0918-routing: required:review
 ---

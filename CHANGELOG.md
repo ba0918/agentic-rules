@@ -17,6 +17,10 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
   again from a failing test, which is what `ba0918-tdd` already required; the two rules
   contradicted each other, and an agent reading only `ba0918-testing` kept code that
   `ba0918-tdd` says to discard.
+- The descriptions of `ba0918-reuse`, `ba0918-release` and `ba0918-verification` no longer
+  restate rule procedures (the search ladder's rungs, the conditions for creating a tag, how
+  review verdicts are aggregated). They name the subject instead. The rules in the bodies are
+  unchanged; only the text an agent reads when deciding whether to load the skill is shorter.
 
 ## [0.20.0] - 2026-10-20
 
