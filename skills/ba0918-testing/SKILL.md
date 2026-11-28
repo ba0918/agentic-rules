@@ -103,7 +103,7 @@ A partial mock, and the full response shape:
 | Method called only from tests | Move it to a test utility |
 | Mock added "to be safe" | Understand the dependency, then mock the narrowest thing |
 | Response mock missing fields | Reproduce the documented schema in full |
-| Tests written after the code | Write the test first next time |
+| Tests written after the code | Delete the code and implement again from a failing test (the skill `ba0918-tdd`) |
 | Mock setup dominates the test | Raise the level: write an integration test |
 
 ## Evidence

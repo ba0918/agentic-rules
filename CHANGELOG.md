@@ -10,6 +10,14 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING** `ba0918-testing`'s quick reference no longer answers "tests written after the
+  code" with "write the test first next time". It now says to delete the code and implement
+  again from a failing test, which is what `ba0918-tdd` already required; the two rules
+  contradicted each other, and an agent reading only `ba0918-testing` kept code that
+  `ba0918-tdd` says to discard.
+
 ## [0.20.0] - 2026-10-20
 
 ### Changed
