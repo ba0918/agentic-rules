@@ -69,8 +69,9 @@ code. Change the design rather than growing the harness.
 
 **Detecting the test command is part of the cycle.** Use the command the project already
 declares — its `PROJECT.md`, a manifest's test script, or a build target. When nothing is
-declared, use the ecosystem's one conventional command. When neither settles it, ask rather than
-inventing a command.
+declared, use the ecosystem's one conventional command. When neither settles it, choose the command the
+repository's CI or scripts run, state the choice, and do not invent one the repository gives no
+basis for.
 
 ## Red flags
 

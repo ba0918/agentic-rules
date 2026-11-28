@@ -25,6 +25,10 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
   notes, where it named `.agents/scratch/`. A project that ignores only `.agents/scratch/` has to
   ignore `.agents/tmp/` instead and keep its working notes there; a project that ignores all of
   `.agents/` needs no change.
+- **BREAKING** `ba0918-tdd` no longer says to ask when neither the project's declarations nor
+  the ecosystem's convention settles the test command. The agent now chooses the command the
+  repository's CI or scripts run and states the choice, and still does not invent a command the
+  repository gives no basis for. An unattended run no longer stops at this point.
 
 ## [0.20.0] - 2026-10-20
 
