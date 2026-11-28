@@ -29,6 +29,12 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
   the ecosystem's convention settles the test command. The agent now chooses the command the
   repository's CI or scripts run and states the choice, and still does not invent a command the
   repository gives no basis for. An unattended run no longer stops at this point.
+- **BREAKING** `ba0918-delegation` relaxes two executor-table rules. An executor is written as
+  the most specific identifier its interface accepts, and where the interface accepts only an
+  alias, the alias is written with the date it was bound; an alias was previously forbidden
+  outright. A row may also be updated on an explicit user decision, recorded in Evidence as
+  unmeasured until a measurement replaces it; previously only a measured failure or improvement
+  justified an update. A table that satisfied the old rules still satisfies the new ones.
 
 ## [0.20.0] - 2026-10-20
 

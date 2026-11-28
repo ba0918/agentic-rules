@@ -69,10 +69,13 @@ escalated to a human when it exceeds the orchestrator's mandate.
   attempts accumulate.
 - Keep one executor table per environment, at the user-level instruction location, with the
   columns Role / Executor / Evidence.
-- Write each executor as a stable, fully qualified identifier, never an alias whose resolution
-  can change underneath the table.
-- Update a table row only when a measured failure or a measured improvement demands it — never
-  on announcements, benchmarks run elsewhere, or fashion.
+- Write each executor as the most specific identifier its interface accepts. Where the
+  interface accepts only an alias, write the alias and the date it was bound, because what an
+  alias resolves to can change underneath the table.
+- Update a table row only when a measured failure, a measured improvement, or an explicit
+  decision by the user demands it — never on announcements, benchmarks run elsewhere, or fashion.
+- Record a user decision in Evidence as one, marked as unmeasured, until a measurement replaces
+  it.
 
 ## Judgment
 
@@ -118,9 +121,12 @@ was too weak for work of this kind — and that demonstration is precisely an Ev
 the executor table. A retry loop that never escalates converts repeated failure into spent
 context instead of into a measurement.
 
-**The Evidence column is what keeps the table honest.** A row that cannot cite the observed
-failure or measurement that put it there is an opinion in table form. Evidence-bearing rows can
-be re-examined when the environment changes; opinions can only be argued about.
+**The Evidence column is what keeps the table honest.** A row that cannot cite what put it
+there — an observed failure, a measurement, or a decision the user made — is an opinion in table
+form. Evidence-bearing rows can
+be re-examined when the environment changes; opinions can only be argued about. A user decision
+recorded as unmeasured stays honest in the same way: it says the row rests on a choice rather
+than an observation, which marks it as the row to measure first.
 
 ## Examples
 
@@ -171,4 +177,5 @@ Show these outputs rather than asserting the delegation was disciplined.
 - **Roles were kept**: the acceptance trace showing the implementer's work approved by someone
   other than the implementer, and the investigator's toolset or log showing reads only.
 - **The table is one and grounded**: the executor table quoted from its single user-level
-  location, each bound row carrying a fully qualified identifier and an Evidence entry.
+  location, each bound row carrying the most specific identifier its executor's interface
+  accepts — with the binding date where that is an alias — and an Evidence entry.
