@@ -149,7 +149,7 @@ Good: Fix the off-by-one in src/pager.ts (function pageCount) that drops the
       last page when total is an exact multiple of pageSize.
       Contract, inline: test-first; do not touch files outside src/pager.ts
       and its test; commit message in the project's language.
-      Rules inlined above: ba0918-testing, ba0918-commit.
+      Rules inlined above: ba0918-commit.
       Write the result summary to reports/pager-fix.md before reporting done.
 ```
 
