@@ -30,7 +30,8 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
   `ba0918-tdd` required. Under `ba0918-testing`, while confirming the failure, after
   implementing and after refactoring, only the tests of the changed code run, selected with the
   test runner's own filtering, and the report says what they were filtered by. The whole suite
-  runs once before the work is handed over.
+  runs before the work is handed over; the baseline taken when the work starts, to measure the
+  time before it, is another whole run unless a record on the same commit exists.
 - **BREAKING** `ba0918-testing` narrows when a test double may be used. `ba0918-tdd` allowed one
   wherever a real collaborator was impractical; now tests use no test doubles, logic that needs
   an external process or the network to be checked is separated from that boundary instead, and

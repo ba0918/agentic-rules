@@ -158,10 +158,11 @@ waits; a faster implementation gains nothing when the tests take the time back. 
 slower" rather than a number of seconds because the right number depends on the project's size,
 design and environment. A project that wants an absolute limit declares one.
 
-**The whole suite runs once, at hand-over.** Running it after every step of the cycle multiplies
-its time by the number of steps, and as tests accumulate the waiting returns. Filtered runs during
-the cycle and one whole run before hand-over catch the same breakage at the cost of one whole
-run.
+**The whole suite runs before hand-over, not after each step of the cycle.** Running it after
+every step multiplies its time by the number of steps, and as tests accumulate the waiting
+returns. Filtered runs during the cycle and a whole run before hand-over catch the same breakage.
+The baseline taken when the work starts is another whole run, unless a record on the same commit
+exists.
 
 **Slow existing tests are reported, not rewritten on the way.** Rewriting them unasked puts an
 unrequested change ahead of the requested one, and when it is large the requested work never
@@ -193,8 +194,8 @@ Filtered runs and the whole run:
 Bad:  the whole suite after implementing and again after refactoring, in every cycle
 Bad:  only the passing tests are run, and the report does not say how they were selected
 Good: during the cycle, the runner's name filter selects the changed module's tests, and the
-      report says so; the whole suite runs once before hand-over, its time beside the time
-      before the work
+      report says so; the whole suite runs before hand-over, its time beside the time before
+      the work
 ```
 
 Randomness that can and cannot be reproduced:
