@@ -37,7 +37,8 @@ Terms used below:
 ### Write the test first
 
 - Write no production code without a failing test. If code was written first, delete it and
-  implement again from the test.
+  implement again from the test: a test written with that code still at hand describes the code
+  instead of the behaviour, and passes without ever having failed.
 - Run the test and read the failure before implementing. The failure must be caused by the
   behaviour being absent: a compile error naming a type or function that does not exist yet is
   valid; a typo, a load failure or an unrelated pre-existing failure is not. A test that passes
