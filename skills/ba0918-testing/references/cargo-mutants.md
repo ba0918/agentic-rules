@@ -1,7 +1,8 @@
 # cargo-mutants (Rust)
 
-How the rules in `SKILL.md` are carried out with cargo-mutants. Behaviour described here was
-observed with cargo-mutants 27.1.0; pin that version or re-check these points after an upgrade.
+How the rules in `SKILL.md` and `references/mutation-testing.md` are carried out with
+cargo-mutants. Behaviour described here was observed with cargo-mutants 27.1.0; pin that version
+or re-check these points after an upgrade.
 
 ## Pin the version
 
@@ -40,8 +41,9 @@ mutant in the library survives. Pass:
 cargo mutants --workspace --test-workspace=true ...
 ```
 
-Test selection (only the mutant's own crate) is a speed choice under `SKILL.md`: compare survivors
-with and without it on the same mutants before dropping `--test-workspace=true`.
+Test selection (only the mutant's own crate) is a speed choice under
+`references/mutation-testing.md`: compare survivors with and without it on the same mutants
+before dropping `--test-workspace=true`.
 
 ## Scope
 

@@ -10,6 +10,42 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING** `ba0918-tdd` and `ba0918-mutation-testing` are removed. Their rules now live in
+  `ba0918-testing`, which is rewritten as the single testing rule and declares
+  `ba0918-routing: required:implement`, so it is read on every implementation instead of only
+  when its description fires. Mutation testing has no routing row of its own any more: the
+  resource boundary and "do not wait on a run" are in the body of `ba0918-testing`, and the rest
+  of the mutation-testing rules are in its `references/mutation-testing.md`, together with
+  `references/resource-bounds.md` and `references/cargo-mutants.md`, which keep their content.
+  The old quick reference, red-flag list, and the evidence items for breaking the behaviour on
+  purpose, for searching mock assertions, for matching mock fields and for searching non-test
+  callers of each added method are gone. To migrate: regenerate the `AGENTS.md` routing table
+  with `ba0918-scaffold` (the `implement` row becomes `ba0918-testing` and the `mutation` row
+  disappears); replace `ba0918-tdd` and `ba0918-mutation-testing` with `ba0918-testing` wherever
+  your own instruction files or delegation prompts name them; and where skills were installed
+  one by one, remove the two old skill directories and update `ba0918-testing`.
+- **BREAKING** The whole suite no longer runs at every step of the test-first cycle, as
+  `ba0918-tdd` required. Under `ba0918-testing`, while confirming the failure, after
+  implementing and after refactoring, only the tests of the changed code run, selected with the
+  test runner's own filtering, and the report says what they were filtered by. The whole suite
+  runs once before the work is handed over.
+- **BREAKING** `ba0918-testing` narrows when a test double may be used. `ba0918-tdd` allowed one
+  wherever a real collaborator was impractical; now tests use no test doubles, logic that needs
+  an external process or the network to be checked is separated from that boundary instead, and
+  a test double is allowed only at the boundary with an external that cannot run in the test
+  environment, with where and why reported. A fixed time, duration or seed passed as an argument
+  is input, not a test double.
+- **BREAKING** `ba0918-testing` adds rules for determinism and speed. Tests do not wait on real
+  time, read the current time or assert elapsed time; times and durations are injected;
+  randomness must be reproducible from a recorded seed; tests do not depend on order, shared
+  state or concurrent timing. Every test run's duration is recorded, the report puts the
+  whole-suite time before and after the work side by side, and by default the work must not make
+  the suite slower; when it does, the measurements and the reason are required. Verification that
+  is slow by nature is moved out of the whole suite to a required check before merge or a
+  scheduled run. The duration record is now part of the completion evidence.
+
 ## [0.21.0] - 2026-11-28
 
 ### Changed

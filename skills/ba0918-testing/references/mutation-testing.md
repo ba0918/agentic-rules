@@ -1,49 +1,32 @@
----
-name: ba0918-mutation-testing
-description: "Running mutation testing — resource bounds that keep a run from freezing the machine, how to make runs faster, which mutants to run where (diff, full, scheduled, release), hooks versus CI, gating on survivors, equivalent mutants, and diagnosing a failed or crashed mutation run. Use when introducing mutation testing to a project, running it locally or in CI, choosing its scope or schedule, investigating survivors or timeouts, or adding an equivalent mutant. 日本語キーワード: 変異テスト ミューテーションテスト mutation testing mutants 見逃し 生存 等価 時間切れ 差分実行 シャード 並列化 メモリ枯渇 cgroup CPU 張り付き WSL クラッシュ CI タイムアウト"
-metadata:
-  ba0918-routing: required:mutation
----
+# Mutation testing
 
-# Mutation Testing Discipline
+How mutation testing is run and wired into a project: running it by hand, putting it in a CI job,
+a schedule or a release, choosing which mutants run, and turning its result into a gate. Mutation
+testing makes one small change to the code at a time — a mutant — and runs the tests to see
+whether they notice. A mutant the tests do not notice is a survivor.
 
-## Scope
-
-Applies whenever mutation testing is run or wired into a project: running it by hand, putting it
-in a hook, a CI job, a schedule or a release, choosing which mutants run, setting the resource
-limits it runs under, and turning its result into a gate. Mutation testing makes one small change
-to the code at a time — a mutant — and runs the tests to see whether they notice. A mutant the
-tests do not notice is a survivor.
+The rules that protect the machine — the resource boundary, priority, the per-mutant time limit,
+reaping leftover processes, the host-side cap and the same boundary in CI — and the rule that an
+agent does not wait on a run inside its implementation cycle are in `SKILL.md`. This file holds
+the rest.
 
 The rules are stated independently of any one tool or operating system. The concrete form is in
-reference files:
+the other reference files:
 
 - Resource limits on Linux, in containers and on WSL: read `references/resource-bounds.md`
   before running mutation tests on a machine or a runner for the first time.
 - Rust with cargo-mutants: read `references/cargo-mutants.md` before running or configuring it.
 
-It does not cover how a test should assert (the skill `ba0918-testing`), the order of writing
-tests and code (the skill `ba0918-tdd`), how a CI definition is written (the skill `ba0918-ci`),
-or whether to adopt a mutation testing tool (the skill `ba0918-reuse`).
+Whether to adopt a mutation testing tool is the skill `ba0918-reuse`; how a CI definition is
+written is the skill `ba0918-ci`.
 
 ## Rules
 
-### Protect the machine
-
-- Run mutation testing inside a boundary that caps memory and CPU for its whole process tree.
-  Never start it from an unbounded shell.
-- When it shares a machine with other work, lower its CPU and I/O priority.
-- Give each mutant a time limit derived from the time of the unmutated baseline run.
-- Kill the processes a timed-out mutant leaves behind, and report how many were killed.
-- On a virtualised development environment (WSL, a VM), also cap the whole environment from the
-  host side.
-- Apply the same boundary in CI as on a workstation.
-
 ### Get speed in this order
 
-1. Make the test suite itself fast. No test waits on real time — a sleep, a timeout that actually
-   elapses, a slow server. Inject durations, and check a specified duration by testing the
-   constant.
+1. Make the test suite itself fast. No test waits on real time, durations are injected and a
+   specified duration is checked as a constant (Determinism in `SKILL.md`); a test through a slow
+   external is moved out of where people wait (Speed in `SKILL.md`).
 2. Where the tool supports it, run per mutant only the tests that can observe it — after comparing
    its survivors against the full suite on the same mutants.
 3. Split the mutants across separate machines (shards).
@@ -99,8 +82,8 @@ from the host protects the host, so both are needed. On a CI runner the missing 
 differently: the runner dies, and the job reports a lost runner instead of a result.
 
 **The size of the boundary is the project's choice.** How much memory and what share of the CPU
-depend on the machine and on what else runs on it, so no number here is a rule. The reference file
-gives starting values only.
+depend on the machine and on what else runs on it, so no number here is a rule.
+`references/resource-bounds.md` gives starting values only.
 
 **Running fewer tests per mutant is a trade, not a default.** Selecting only the tests that can
 observe a mutant is fast, but tests far from the change — an end-to-end test catching a library
