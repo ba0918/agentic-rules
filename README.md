@@ -106,10 +106,9 @@ comes to read each one.
 
 | Skill | Scope | Loaded by |
 |---|---|---|
-| [`ba0918-tdd`](skills/ba0918-tdd/SKILL.md) | Test-first contract (RED → GREEN → REFACTOR) | `required:implement` |
+| [`ba0918-testing`](skills/ba0918-testing/SKILL.md) | Testing: test-first, observable behaviour without test doubles, determinism, speed, which tests to run, and mutation testing with resource bounds that protect the machine | `required:implement` |
 | [`ba0918-reuse`](skills/ba0918-reuse/SKILL.md) | Reuse before build: layer decomposition, an eight-rung search ladder, adopt-or-build records | `required:design` |
 | [`ba0918-gui-structure`](skills/ba0918-gui-structure/SKILL.md) | GUI screen structure: components per region, one owner per piece of state, data down and events up, one dialog state | `required:gui` |
-| [`ba0918-testing`](skills/ba0918-testing/SKILL.md) | Testing anti-patterns | its description |
 | [`ba0918-rust`](skills/ba0918-rust/SKILL.md) | Rust: versions from the source not from memory, workspace-wide declarations, fmt, clippy and test gates with lints chosen one by one, typed errors, no wildcard on owned enums, documented unsafe, no output from libraries | `required:rust` |
 
 ### Delivering changes
@@ -118,7 +117,6 @@ comes to read each one.
 |---|---|---|
 | [`ba0918-commit`](skills/ba0918-commit/SKILL.md) | Commit splitting and message conventions | `required:commit` |
 | [`ba0918-ci`](skills/ba0918-ci/SKILL.md) | CI pipeline discipline: follow the existing workflows, pin external code, least privilege, no untrusted input executed, bounded runs, logic in scripts | `required:ci` |
-| [`ba0918-mutation-testing`](skills/ba0918-mutation-testing/SKILL.md) | Mutation testing operations: resource bounds that protect the machine, speed in a fixed order, scope in tiers, no hooks and no waiting, zero survivors in the diff as the gate | `required:mutation` |
 | [`ba0918-documents`](skills/ba0918-documents/SKILL.md) | Document discipline: one tree of document kinds, search before creating, one home per fact, a lifetime per kind, stale documents pruned in the change that makes them false | `required:document` |
 | [`ba0918-diff-review`](skills/ba0918-diff-review/SKILL.md) | Presenting changes for review: grouped by intent, with reasons and judgment points, each change explained with diagrams, pseudocode, and examples so it can be judged without reading every line and checked against the diff, the reviewed bytes named as the approval target | `required:diff-review` |
 | [`ba0918-release`](skills/ba0918-release/SKILL.md) | Release discipline: canonical version, bump, breaking changes, changelog, tag | `required:release` |

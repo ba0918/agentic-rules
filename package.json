@@ -16,7 +16,7 @@
     "rules",
     "design",
     "readability",
-    "tdd",
+    "testing",
     "commit"
   ],
   "files": [

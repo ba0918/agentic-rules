@@ -109,10 +109,9 @@ npx skills add ba0918/agentic-rules
 
 | スキル | 範囲 | 読み込まれ方 |
 |---|---|---|
-| [`ba0918-tdd`](skills/ba0918-tdd/SKILL.md) | テストファーストの契約（RED → GREEN → REFACTOR） | `required:implement` |
+| [`ba0918-testing`](skills/ba0918-testing/SKILL.md) | テストの規約：テスト先行、テストダブルを使わずに観測できる振る舞いを検証する、決定論、速さ、回す範囲、マシンを守る資源の枠を掛けた変異テスト | `required:implement` |
 | [`ba0918-reuse`](skills/ba0918-reuse/SKILL.md) | 作る前に再利用を探す：層への分解、8 段の探索、採用か自作かの記録 | `required:design` |
 | [`ba0918-gui-structure`](skills/ba0918-gui-structure/SKILL.md) | GUI の画面構成：領域ごとの部品、状態ごとに 1 つの持ち主、データは下へ・イベントは上へ、ダイアログ状態は 1 つ | `required:gui` |
-| [`ba0918-testing`](skills/ba0918-testing/SKILL.md) | テストのアンチパターン | description |
 | [`ba0918-rust`](skills/ba0918-rust/SKILL.md) | Rust の規約：版は記憶ではなく出所で選ぶ、ワークスペースで一度だけ宣言する、整形・lint・テストの関門と 1 つずつ選ぶ lint、型つきのエラー、自前の enum にワイルドカードを書かない、注記つきの unsafe、ライブラリから出力しない | `required:rust` |
 
 ### 変更を届ける
@@ -121,7 +120,6 @@ npx skills add ba0918/agentic-rules
 |---|---|---|
 | [`ba0918-commit`](skills/ba0918-commit/SKILL.md) | コミットの分割とメッセージの規約 | `required:commit` |
 | [`ba0918-ci`](skills/ba0918-ci/SKILL.md) | CI パイプラインの規律：既存のワークフローに揃える、外部のコードを固定する、最小権限、信頼できない入力を実行しない、有限の実行、ロジックはスクリプトへ | `required:ci` |
-| [`ba0918-mutation-testing`](skills/ba0918-mutation-testing/SKILL.md) | 変異テストの運用の規律：マシンを守る資源の枠、決まった順で速くする、範囲の段、フックで回さず待たない、差分の見逃し0件を関門にする | `required:mutation` |
 | [`ba0918-documents`](skills/ba0918-documents/SKILL.md) | 文書の規律：種類ごとのツリー、作る前に探す、事実の置き場所は 1 か所、種類ごとの寿命、偽になった文書はその変更の中で剪定する | `required:document` |
 | [`ba0918-diff-review`](skills/ba0918-diff-review/SKILL.md) | レビューへの変更の提示：意図ごとにまとめ、理由と判断点を添え、差分を読まずに判断できるよう図・疑似コード・例で変更の中身を説明して差分と突き合わせ、承認対象のバイト列を明示する | `required:diff-review` |
 | [`ba0918-release`](skills/ba0918-release/SKILL.md) | リリースの規律：正のバージョン、bump、破壊的変更、変更履歴、タグ | `required:release` |
