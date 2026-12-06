@@ -123,8 +123,8 @@ Bad:  | Always | ba0918-design, ba0918-review |
 A reference that survives installation, and one that does not:
 
 ```
-Good: read the skill ba0918-tdd
-Bad:  read ~/.claude/skills/ba0918-tdd/SKILL.md
+Good: read the skill ba0918-testing
+Bad:  read ~/.claude/skills/ba0918-testing/SKILL.md
 ```
 
 ## Evidence

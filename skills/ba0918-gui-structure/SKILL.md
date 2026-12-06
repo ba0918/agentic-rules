@@ -22,8 +22,8 @@ dialogs, belong in the project's own documentation, not here.
 It does not cover visual design (colour, layout dimensions, animation) or accessibility. The
 general design principles these rules apply — one-way layering, a pure domain layer, dependency
 injection, immutability, type-level verification — are the skill `ba0918-design`; this skill
-states only how they take shape in a GUI. How tests are written in general is the skill
-`ba0918-testing`, and the test-first procedure is the skill `ba0918-tdd`.
+states only how they take shape in a GUI. How tests are written in general, and the test-first
+procedure, are the skill `ba0918-testing`.
 
 Terms used below:
 

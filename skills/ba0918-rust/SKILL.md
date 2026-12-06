@@ -28,9 +28,8 @@ The concrete form is in reference files:
 
 It does not cover the design principles these rules apply — errors as values, exhaustive
 matches, side effects out of the domain, unit size (the skill `ba0918-design`); how tests are
-written (the skill `ba0918-testing`) or ordered (the skill `ba0918-tdd`); mutation testing (the
-skill `ba0918-mutation-testing`); how a CI definition is written (the skill `ba0918-ci`); or
-whether to adopt a crate at all (the skill `ba0918-reuse`).
+written or ordered, and mutation testing (the skill `ba0918-testing`); how a CI definition is
+written (the skill `ba0918-ci`); or whether to adopt a crate at all (the skill `ba0918-reuse`).
 
 ## Rules
 
