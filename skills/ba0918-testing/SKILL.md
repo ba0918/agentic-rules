@@ -26,7 +26,8 @@ Terms used below:
   check before merge and a scheduled run are not.
 - **Real implementation** — the implementation the code under test actually uses.
 - **Test double** — a stand-in with substituted behaviour for a real collaborator: a mock, a stub,
-  a fake. A fixed time, duration or random seed passed as an argument is input, not a test double.
+  a fake. Inputs of time and randomness are not test doubles: a fixed time, duration or seed
+  passed as an argument, and an injected clock or generator whose values the test sets.
 - **Local real implementation** — a real implementation that needs no network and no service
   started beforehand: a temporary directory, a repository created on the spot, an in-memory data
   structure.
@@ -58,6 +59,11 @@ Terms used below:
   environment, such as a third-party service. Report where you used one and why. Before replacing
   the real thing, list its side effects and keep every one the test relies on. Replace only the
   lowest layer, and give its responses every field the real one returns.
+- Separating the logic does not leave the code that wires it in untested. Check changed
+  behaviour with a test through the entry point its caller uses, asserting the observable
+  result: through the real external where the test environment can run it — outside where
+  people wait when that is slow — and otherwise with a test double at the lowest layer, under
+  the condition above. Reporting changed code as untested does not satisfy this rule.
 - Do not put a method that only tests call on a production class.
 
 ### Determinism
@@ -187,6 +193,9 @@ Good: the decision is a pure function tested case by case; one test runs the rea
 Good: a third-party payment API cannot run in the test environment; the lowest layer of its
       client is replaced with a fake returning every field the real response has, and the report
       names the fake and why
+Bad:  the decision is moved into a pure function and tested; the entry function rewritten to
+      call it has no test, and the report says it needs the external — the entry function could
+      still behave as before and no test would fail
 ```
 
 Filtered runs and the whole run:

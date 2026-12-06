@@ -36,8 +36,14 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
   wherever a real collaborator was impractical; now tests use no test doubles, logic that needs
   an external process or the network to be checked is separated from that boundary instead, and
   a test double is allowed only at the boundary with an external that cannot run in the test
-  environment, with where and why reported. A fixed time, duration or seed passed as an argument
-  is input, not a test double.
+  environment, with where and why reported. Inputs of time and randomness are not test doubles:
+  a fixed time, duration or seed passed as an argument, and an injected clock or generator whose
+  values the test sets. Separating the logic does not leave the code that wires it in untested:
+  changed behaviour is checked through the entry point its caller uses, by its observable result.
+- **BREAKING** `ba0918-design`'s evidence for "no logic in glue code" no longer asks for an
+  orchestrator test "asserting delegation only", which is met most naturally by replacing the
+  delegate and asserting it was called — what `ba0918-testing` now forbids. It asks for a test
+  through the orchestrator asserting its observable result, beside the domain test.
 - **BREAKING** `ba0918-testing` adds rules for determinism and speed. Tests do not wait on real
   time, read the current time or assert elapsed time; times and durations are injected;
   randomness must be reproducible from a recorded seed; tests do not depend on order, shared

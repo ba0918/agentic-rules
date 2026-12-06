@@ -138,8 +138,9 @@ Show these outputs rather than asserting the design is sound.
 
 - **Isolation**: the domain module's test command run with no database and no network reachable,
   showing 0 failures.
-- **No logic in glue code**: the orchestrator's test asserting delegation only, plus the domain
-  test asserting the computation — two separate runs, both passing.
+- **No logic in glue code**: the domain test asserting the computation on plain values, plus a
+  test through the orchestrator asserting its observable result, not that a delegate was called
+  — two separate runs, both passing.
 - **Layer direction**: a search for imports of an upper or sibling layer from inside the domain
   layer that returns no matches (for example `rg -n "service|handler|controller" src/domain`,
   reviewed for import lines).
