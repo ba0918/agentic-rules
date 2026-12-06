@@ -20,8 +20,7 @@
 | diff-review | ba0918-diff-review |
 | document | ba0918-documents |
 | gui | ba0918-gui-structure |
-| implement | ba0918-tdd |
-| mutation | ba0918-mutation-testing |
+| implement | ba0918-testing |
 | release | ba0918-release |
 | review | ba0918-verification |
 | rust | ba0918-rust |
