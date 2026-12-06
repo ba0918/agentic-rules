@@ -63,8 +63,7 @@ lint の抑え方、エラーと panic、網羅的な match、unsafe、所有権
 - 設計原則そのもの(ba0918-design)。この規約は、その原則が Rust ではどの形になり、
   どの lint で守らせるかだけを書く。関数やモジュールの大きさ(kakoi で 100 行を超える関数が
   12、最長 447 行)も design の領域で、ここでは扱わない
-- テストの書き方(ba0918-testing)、テストを先に書く順序(ba0918-tdd)
-- 変異テスト、cargo-mutants(ba0918-mutation-testing)
+- テストの書き方、テストを先に書く順序、変異テストと cargo-mutants(ba0918-testing)
 - CI の定義の書き方(ba0918-ci)。この規約は何を関門にするかを定め、ワークフローの書き方は ci に従う
 - クレートを採用するか自作するかの判断(ba0918-reuse)
 - async ランタイム、FFI、no_std、マクロの書き方。実際に書くプロジェクトが出たら references を足す
@@ -73,7 +72,7 @@ lint の抑え方、エラーと panic、網羅的な match、unsafe、所有権
 公式のツールチェーンで、この規約の領域そのものである。`skill-authoring-rule.md` 規範 3 の
 「特定のツールに依存しない」は、スキルを読むエージェントの実行環境(特定のエージェントや
 そのコマンド)に依存しないことを指し、規約の領域の道具を名指すことを禁じない。
-ただし、具体的なコマンドと設定の書き方は references に置く(mutation-testing と同じ分け方)。
+ただし、具体的なコマンドと設定の書き方は references に置く(testing の変異テストと同じ分け方)。
 
 - `references/project-setup.md`: ワークスペースの manifest、ツールチェーンの固定、関門のコマンド、
   MSRV の確かめ方、edition の移行の手順。確認日つき
@@ -245,8 +244,7 @@ ba0918-design の「副作用を domain に置かない」の Rust の形であ�
 
 - ba0918-design: 一般原則(失敗は戻り値で、網羅的な match、副作用を domain に置かない、
   関数とモジュールの大きさ)。この規約はその Rust の形と、守らせる lint を書く。原則を繰り返さない。
-- ba0918-testing / ba0918-tdd: テストの書き方と順序。
-- ba0918-mutation-testing: 変異テストと cargo-mutants。
+- ba0918-testing: テストの書き方と順序、変異テストと cargo-mutants。
 - ba0918-ci: CI の定義の書き方。この規約は関門の中身(整形・lint・テスト・MSRV)を定める。
 - ba0918-reuse: クレートを採るか自作するか。この規約は、採ると決めた後の足し方(版の取り方)を定める。
 
