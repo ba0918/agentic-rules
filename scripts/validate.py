@@ -26,6 +26,7 @@ OUTSIDE_TARGET_PREFIXES = ("/", "~")
 WINDOWS_DRIVE_PATTERN = re.compile(r"^[A-Za-z]:[\\/]")
 INLINE_LINK_PATTERN = re.compile(r"\]\(\s*<?([^)\s>]+)")
 REFERENCE_DEFINITION_PATTERN = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)")
+FILE_URI_PATTERN = re.compile(r"^file:", re.IGNORECASE)
 AMBIGUOUS_COLON = ": "
 DOUBLE_QUOTED_PATTERN = re.compile(r'^"(?:[^"\\]|\\.)*"$')
 DOUBLE_QUOTED_ESCAPE = re.compile(r'\\(["\\])')
@@ -340,8 +341,10 @@ def link_targets(line: str) -> List[str]:
 
 
 def points_outside(target: str) -> bool:
-    return target.startswith(OUTSIDE_TARGET_PREFIXES) or bool(
-        WINDOWS_DRIVE_PATTERN.match(target)
+    return (
+        target.startswith(OUTSIDE_TARGET_PREFIXES)
+        or bool(WINDOWS_DRIVE_PATTERN.match(target))
+        or bool(FILE_URI_PATTERN.match(target))
     )
 
 

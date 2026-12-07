@@ -600,6 +600,28 @@ def test_description_length_is_measured_after_unescaping_its_quotes(
     assert validate.validate_repository(conforming_repo) == []
 
 
+@pytest.mark.parametrize(
+    "file_link",
+    ["[shared](file:///home/someone/notes.md)", "[shared](FILE:///C:/notes.md)"],
+)
+def test_link_to_a_file_uri_is_reported(conforming_repo, file_link):
+    target = conforming_repo / "skills" / "ba0918-beta" / "SKILL.md"
+    target.write_text(target.read_text() + f"\nSee {file_link}.\n")
+
+    assert rules_of(validate.validate_repository(conforming_repo)) == [
+        "external-reference"
+    ]
+
+
+def test_reference_definition_to_a_file_uri_is_reported(conforming_repo):
+    target = conforming_repo / "skills" / "ba0918-beta" / "SKILL.md"
+    target.write_text(target.read_text() + "\n[shared]: file:///home/someone/notes.md\n")
+
+    assert rules_of(validate.validate_repository(conforming_repo)) == [
+        "external-reference"
+    ]
+
+
 def test_repository_declaring_no_version_anywhere_is_accepted(conforming_repo):
     """A repository that has not released names no version to be checked."""
     edit_manifest(conforming_repo, '"version": "0.1.0",', "")
