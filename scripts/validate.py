@@ -59,6 +59,7 @@ class Skill(NamedTuple):
     name: str
     files: Dict[str, str]
     fields: Optional[Dict[str, object]]
+    unreadable: Tuple[str, ...] = ()
 
     @property
     def skill_md(self) -> str:
@@ -154,8 +155,25 @@ def check_self_containment(skill: Skill) -> List[Violation]:
     return violations
 
 
+def check_files_readable(skill: Skill) -> List[Violation]:
+    """Report files the skill ships that could not be read as UTF-8 text.
+
+    Passing them over would let every line rule skip them unchecked, and a
+    SKILL.md dropped that way would be reported as missing rather than broken.
+    """
+    return [
+        Violation(
+            skill.name,
+            "file-unreadable",
+            "the file cannot be read as UTF-8 text",
+            repository_path(skill.name, relative_path),
+        )
+        for relative_path in skill.unreadable
+    ]
+
+
 def check_skill_document_present(skill: Skill) -> List[Violation]:
-    if "SKILL.md" in skill.files:
+    if "SKILL.md" in skill.files or "SKILL.md" in skill.unreadable:
         return []
     return [
         Violation(
@@ -355,6 +373,7 @@ def is_valid_routing(value: str) -> bool:
 SKILL_RULES: "tuple[Callable[[Skill], List[Violation]], ...]" = (
     check_line_limit,
     check_self_containment,
+    check_files_readable,
     check_skill_document_present,
     check_frontmatter_presence,
     check_required_fields,
@@ -724,18 +743,21 @@ def is_inside(path: Path, root: Path) -> bool:
     return True
 
 
-def read_text_files(directory: Path, root: Path) -> Dict[str, str]:
+def read_text_files(
+    directory: Path, root: Path
+) -> Tuple[Dict[str, str], Tuple[str, ...]]:
+    """The directory's files as text, and the paths of those that could not be read."""
     files: Dict[str, str] = {}
+    unreadable: List[str] = []
     for path in sorted(directory.rglob("*")):
         if not path.is_file() or not is_inside(path, root):
             continue
+        relative_path = path.relative_to(directory).as_posix()
         try:
-            files[path.relative_to(directory).as_posix()] = path.read_text(
-                encoding="utf-8"
-            )
+            files[relative_path] = path.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
-            continue
-    return files
+            unreadable.append(relative_path)
+    return files, tuple(unreadable)
 
 
 def collect_skills(root: Path) -> List[Skill]:
@@ -744,12 +766,13 @@ def collect_skills(root: Path) -> List[Skill]:
         return []
     skills = []
     for directory in sorted(p for p in skills_dir.iterdir() if p.is_dir()):
-        files = read_text_files(directory, root)
+        files, unreadable = read_text_files(directory, root)
         skills.append(
             Skill(
                 name=directory.name,
                 files=files,
                 fields=parse_frontmatter(files.get("SKILL.md", "")),
+                unreadable=unreadable,
             )
         )
     return skills

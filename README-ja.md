@@ -176,8 +176,9 @@ uv run --with pytest -- pytest tests/    # バリデータ自身のテスト
 ```
 
 `scripts/validate.py` は Python の標準ライブラリだけを使います。各スキルの frontmatter、
-名前、500 行の上限、description の 1024 文字の上限、routing の値を検査し、スキルの
-ディレクトリの外へ出る参照がないことを確かめます。さらに `.claude-plugin/plugin.json`、
+名前、500 行の上限、description の 1024 文字の上限、routing の値を検査し、スキル内の
+ファイルがすべて UTF-8 で読めること、スキルのディレクトリの外へ出る参照がないことを
+確かめます。さらに `.claude-plugin/plugin.json`、
 `package.json`、[CHANGELOG.md](CHANGELOG.md) の最新リリースの見出しが、正のバージョン
 （`.claude-plugin/marketplace.json` の `plugins[0].version`）と一致することも検査します。
 違反がなければ 0、違反があれば 1、渡したパスがディレクトリでなければ 2 で終了します。

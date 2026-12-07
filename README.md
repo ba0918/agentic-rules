@@ -174,7 +174,7 @@ uv run --with pytest -- pytest tests/    # tests for the validator itself
 
 `scripts/validate.py` uses the Python standard library only. It checks each skill's
 frontmatter, its name, the 500-line limit, the 1024-character description limit and the
-routing value, that no reference escapes a skill
+routing value, that every file in a skill reads as UTF-8 and no reference escapes a skill
 directory, and that `.claude-plugin/plugin.json`, `package.json` and the newest release
 heading of [CHANGELOG.md](CHANGELOG.md) agree with the canonical version,
 `plugins[0].version` in `.claude-plugin/marketplace.json`. It exits 0 when nothing is wrong,

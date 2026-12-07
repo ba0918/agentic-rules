@@ -622,6 +622,23 @@ def test_reference_definition_to_a_file_uri_is_reported(conforming_repo):
     ]
 
 
+NOT_UTF8 = "café".encode("latin-1")
+
+
+@pytest.mark.parametrize("relative_path", ["SKILL.md", "references/notes.md"])
+def test_file_in_a_skill_that_is_not_utf8_is_reported_as_unreadable(
+    conforming_repo, relative_path
+):
+    (conforming_repo / "skills" / "ba0918-beta" / relative_path).write_bytes(NOT_UTF8)
+
+    [violation] = validate.validate_repository(conforming_repo)
+
+    assert (violation.rule, violation.path) == (
+        "file-unreadable",
+        f"skills/ba0918-beta/{relative_path}",
+    )
+
+
 def test_repository_declaring_no_version_anywhere_is_accepted(conforming_repo):
     """A repository that has not released names no version to be checked."""
     edit_manifest(conforming_repo, '"version": "0.1.0",', "")
