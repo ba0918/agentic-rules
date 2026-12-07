@@ -560,6 +560,67 @@ def test_repository_declaring_versions_without_a_canonical_one_is_reported(
     ]
 
 
+PLUGIN_DESCRIPTION = '"description": "Fixture plugin for the validator tests"'
+
+
+def test_plugin_manifest_description_disagreeing_with_the_marketplace_is_reported(
+    conforming_repo,
+):
+    edit_file(
+        conforming_repo,
+        ".claude-plugin/plugin.json",
+        PLUGIN_DESCRIPTION,
+        '"description": "Fixture plugin for the validator tests, reworded"',
+    )
+
+    [violation] = validate.validate_repository(conforming_repo)
+
+    assert (violation.rule, violation.path) == (
+        "description-sync-plugin",
+        ".claude-plugin/plugin.json",
+    )
+
+
+@pytest.mark.parametrize(
+    "unusable_description",
+    ['"description": ""', '"description": "   "', '"description": 5', '"license": "x"'],
+)
+def test_plugin_manifest_naming_no_description_string_is_reported(
+    conforming_repo, unusable_description
+):
+    edit_file(
+        conforming_repo,
+        ".claude-plugin/plugin.json",
+        PLUGIN_DESCRIPTION,
+        unusable_description,
+    )
+
+    assert rules_of(validate.validate_repository(conforming_repo)) == [
+        "description-sync-plugin"
+    ]
+
+
+@pytest.mark.parametrize(
+    "unusable_description",
+    ['"description": ""', '"description": 5', '"homepage": "x"'],
+)
+def test_marketplace_plugin_naming_no_description_string_is_reported(
+    conforming_repo, unusable_description
+):
+    edit_file(
+        conforming_repo,
+        ".claude-plugin/marketplace.json",
+        PLUGIN_DESCRIPTION,
+        unusable_description,
+    )
+
+    violations = validate.validate_repository(conforming_repo)
+
+    assert [(v.rule, v.path) for v in violations] == [
+        ("description-sync-plugin", ".claude-plugin/marketplace.json")
+    ]
+
+
 def replace_description(repo, description_line):
     skill_md = repo / "skills" / "ba0918-alpha" / "SKILL.md"
     kept = [

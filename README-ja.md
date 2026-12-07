@@ -181,6 +181,8 @@ uv run --with pytest -- pytest tests/    # バリデータ自身のテスト
 確かめます。さらに `.claude-plugin/plugin.json`、
 `package.json`、[CHANGELOG.md](CHANGELOG.md) の最新リリースの見出しが、正のバージョン
 （`.claude-plugin/marketplace.json` の `plugins[0].version`）と一致することも検査します。
+`.claude-plugin/plugin.json` の `description` が `.claude-plugin/marketplace.json` の
+`plugins[0].description` と同じ文字列であることも検査します。
 違反がなければ 0、違反があれば 1、渡したパスがディレクトリでなければ 2 で終了します。
 
 CI では Agent Skills のリファレンスバリデータ `skills-ref validate` もすべてのスキルに

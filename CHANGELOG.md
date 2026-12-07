@@ -10,6 +10,12 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
 
 ## [Unreleased]
 
+### Changed
+
+- The plugin description in `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`
+  now names "reuse before build", so it covers `ba0918-reuse` along with the other seventeen
+  skills, and `plugin.json` adds `reuse` and `placement` to its keywords.
+
 ## [0.22.0] - 2026-12-07
 
 ### Changed

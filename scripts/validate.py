@@ -462,9 +462,14 @@ def canonical_version(repository: Repository) -> Optional[str]:
     the copy the plugin install command shows, and every other version in the
     repository is checked against it.
     """
+    return declared_version(first_plugin(repository))
+
+
+def first_plugin(repository: Repository) -> Optional[Dict[str, object]]:
+    """The marketplace manifest's first plugin entry, the one the install shows."""
     plugins = (repository.manifest.document or {}).get("plugins")
     first = plugins[0] if isinstance(plugins, list) and plugins else None
-    return declared_version(first if isinstance(first, dict) else None)
+    return first if isinstance(first, dict) else None
 
 
 def version_disagreement(
@@ -596,6 +601,50 @@ def check_plugin_manifest(repository: Repository) -> List[Violation]:
     )
 
 
+def check_plugin_description(repository: Repository) -> List[Violation]:
+    """Require plugin.json to describe the plugin as the marketplace does.
+
+    The two descriptions are shown by different install paths, so a wording
+    change applied to one alone leaves consumers reading two accounts of the
+    same plugin. A missing description on either side would silence the
+    comparison instead of satisfying it, so its absence is reported too.
+    """
+    plugin_manifest = repository.plugin_manifest
+    first = first_plugin(repository)
+    if (
+        not marketplace_readable(repository)
+        or first is None
+        or plugin_manifest.document is None
+    ):
+        return []
+    declared = plugin_manifest.document.get("description")
+    expected = first.get("description")
+    if not is_present_string(declared):
+        message = f"{PLUGIN_MANIFEST_PATH} declares no description"
+    elif not is_present_string(expected):
+        return [
+            Violation(
+                REPOSITORY_SUBJECT,
+                "description-sync-plugin",
+                f"{MANIFEST_PATH} declares no description for its first plugin while "
+                f"{PLUGIN_MANIFEST_PATH} declares one",
+                MANIFEST_PATH,
+            )
+        ]
+    elif declared != expected:
+        message = (
+            f"{PLUGIN_MANIFEST_PATH} description differs from the first plugin's "
+            f"description in {MANIFEST_PATH}"
+        )
+    else:
+        return []
+    return [
+        Violation(
+            REPOSITORY_SUBJECT, "description-sync-plugin", message, PLUGIN_MANIFEST_PATH
+        )
+    ]
+
+
 def check_package_manifest(repository: Repository) -> List[Violation]:
     return check_json_channel(
         repository.package_manifest,
@@ -639,6 +688,7 @@ REPO_RULES: "tuple[Callable[[Repository], List[Violation]], ...]" = (
     check_manifest,
     check_canonical_version,
     check_plugin_manifest,
+    check_plugin_description,
     check_package_manifest,
     check_changelog_version,
 )

@@ -177,7 +177,9 @@ frontmatter, its name, the 500-line limit, the 1024-character description limit 
 routing value, that every file in a skill reads as UTF-8 and no reference escapes a skill
 directory, and that `.claude-plugin/plugin.json`, `package.json` and the newest release
 heading of [CHANGELOG.md](CHANGELOG.md) agree with the canonical version,
-`plugins[0].version` in `.claude-plugin/marketplace.json`. It exits 0 when nothing is wrong,
+`plugins[0].version` in `.claude-plugin/marketplace.json`. It also checks that the
+`description` in `.claude-plugin/plugin.json` is the same string as `plugins[0].description`
+in `.claude-plugin/marketplace.json`. It exits 0 when nothing is wrong,
 1 on a violation, and 2 when the path given to it is not a directory.
 
 CI also runs the Agent Skills reference validator, `skills-ref validate`, over every skill,

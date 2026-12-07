@@ -1,7 +1,7 @@
 {
   "name": "ba0918-rules",
   "version": "0.22.0",
-  "description": "Design principles, GUI screen structure, information placement, human-readable output that preserves technical meaning, presentation of changes for human review, testing (test-first, observable behaviour, determinism, speed and mutation testing), commit conventions, secret handling, release discipline, delegation and verification discipline, worktree discipline, document placement and lifetime, CI pipeline discipline, Rust-specific rules, skill authoring, and generation of a project's AGENTS.md routing table",
+  "description": "Design principles, reuse before build, GUI screen structure, information placement, human-readable output that preserves technical meaning, presentation of changes for human review, testing (test-first, observable behaviour, determinism, speed and mutation testing), commit conventions, secret handling, release discipline, delegation and verification discipline, worktree discipline, document placement and lifetime, CI pipeline discipline, Rust-specific rules, skill authoring, and generation of a project's AGENTS.md routing table",
   "author": {
     "name": "ba0918"
   },
@@ -10,6 +10,8 @@
   "keywords": [
     "rules",
     "design",
+    "reuse",
+    "placement",
     "gui",
     "readability",
     "testing",
