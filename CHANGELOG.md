@@ -15,6 +15,9 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
 - The plugin description in `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`
   now names "reuse before build", so it covers `ba0918-reuse` along with the other seventeen
   skills, and `plugin.json` adds `reuse` and `placement` to its keywords.
+- `ba0918-secrets` has a shorter description that names its subjects instead of restating its
+  conditions. The rules in its body are unchanged, and its trigger situations and Japanese
+  keywords are kept.
 
 ### Fixed
 
