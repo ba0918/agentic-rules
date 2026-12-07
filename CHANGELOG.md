@@ -10,6 +10,8 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-07
+
 ### Changed
 
 - The plugin description in `.claude-plugin/marketplace.json` and `.claude-plugin/plugin.json`
@@ -552,7 +554,8 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
 - `.claude-plugin/marketplace.json` — distribution metadata for the Claude Code plugin route.
 - CI running the validator, the validator's tests, and `npx skills-ref validate`.
 
-[Unreleased]: https://github.com/ba0918/agentic-rules/compare/v0.22.0...HEAD
+[Unreleased]: https://github.com/ba0918/agentic-rules/compare/v0.23.0...HEAD
+[0.23.0]: https://github.com/ba0918/agentic-rules/compare/v0.22.0...v0.23.0
 [0.22.0]: https://github.com/ba0918/agentic-rules/compare/v0.21.0...v0.22.0
 [0.21.0]: https://github.com/ba0918/agentic-rules/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/ba0918/agentic-rules/compare/v0.19.0...v0.20.0
