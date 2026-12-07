@@ -27,6 +27,9 @@ WINDOWS_DRIVE_PATTERN = re.compile(r"^[A-Za-z]:[\\/]")
 INLINE_LINK_PATTERN = re.compile(r"\]\(\s*<?([^)\s>]+)")
 REFERENCE_DEFINITION_PATTERN = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*<?([^\s>]+)")
 AMBIGUOUS_COLON = ": "
+DOUBLE_QUOTED_PATTERN = re.compile(r'^"(?:[^"\\]|\\.)*"$')
+DOUBLE_QUOTED_ESCAPE = re.compile(r'\\(["\\])')
+SINGLE_QUOTED_PATTERN = re.compile(r"^'(?:[^']|'')*'$")
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 BLOCK_SCALAR_PATTERN = re.compile(r"^[|>](?:[0-9][+-]?|[+-][0-9]?)?$")
 ROUTING_FIELD = "ba0918-routing"
@@ -629,20 +632,25 @@ def check_repository(repository: Repository) -> List[Violation]:
 def is_quoted(value: str) -> bool:
     """Whether the value is one quoted scalar rather than merely edged by quotes.
 
-    The interior must be free of the delimiter: `"a" b: "c"` opens and closes on
-    the same character without being a single scalar, and reading it as quoted
-    would hide the unquoted ': ' between the two quoted runs.
+    The interior may hold the delimiter only in its escaped form: `"a" b: "c"`
+    opens and closes on the same character without being a single scalar, and
+    reading it as quoted would hide the unquoted ': ' between the two quoted runs.
     """
-    return (
-        len(value) >= 2
-        and value[0] == value[-1]
-        and value[0] in "\"'"
-        and value[0] not in value[1:-1]
-    )
+    return bool(DOUBLE_QUOTED_PATTERN.match(value) or SINGLE_QUOTED_PATTERN.match(value))
 
 
 def unquote(value: str) -> str:
-    return value[1:-1] if is_quoted(value) else value
+    """The scalar's text with its quotes removed and its quote escapes undone.
+
+    Only the escapes that let a quote or a backslash sit inside the scalar are
+    undone; any other backslash sequence is kept as written, since the
+    description checks measure text and need no further YAML escape semantics.
+    """
+    if DOUBLE_QUOTED_PATTERN.match(value):
+        return DOUBLE_QUOTED_ESCAPE.sub(r"\1", value[1:-1])
+    if SINGLE_QUOTED_PATTERN.match(value):
+        return value[1:-1].replace("''", "'")
+    return value
 
 
 def frontmatter_lines(text: str) -> List[Tuple[int, str]]:

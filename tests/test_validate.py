@@ -560,6 +560,46 @@ def test_repository_declaring_versions_without_a_canonical_one_is_reported(
     ]
 
 
+def replace_description(repo, description_line):
+    skill_md = repo / "skills" / "ba0918-alpha" / "SKILL.md"
+    kept = [
+        description_line if line.startswith("description:") else line
+        for line in skill_md.read_text().splitlines()
+    ]
+    skill_md.write_text("\n".join(kept))
+
+
+@pytest.mark.parametrize(
+    "description_line",
+    [
+        r'description: "Use when the user says \"foo\": bar. 日本語キーワード: 正常系"',
+        r'description: "A backslash \\ then a colon: here"',
+        "description: 'It''s a rule: details. 日本語キーワード: 正常系'",
+    ],
+)
+def test_quoted_description_with_escaped_interior_quotes_is_accepted(
+    conforming_repo, description_line
+):
+    replace_description(conforming_repo, description_line)
+
+    assert validate.validate_repository(conforming_repo) == []
+
+
+@pytest.mark.parametrize(
+    "description_line",
+    [
+        'description: "' + 'd' * 1022 + r'\"\""',
+        "description: '" + "d" * 1022 + "'''''",
+    ],
+)
+def test_description_length_is_measured_after_unescaping_its_quotes(
+    conforming_repo, description_line
+):
+    replace_description(conforming_repo, description_line)
+
+    assert validate.validate_repository(conforming_repo) == []
+
+
 def test_repository_declaring_no_version_anywhere_is_accepted(conforming_repo):
     """A repository that has not released names no version to be checked."""
     edit_manifest(conforming_repo, '"version": "0.1.0",', "")
