@@ -29,6 +29,7 @@ reference validator (`skills-ref`, Python) in CI; Node only for the OpenCode plu
 - `.opencode/plugins/agentic-rules.js` — OpenCode plugin, config hook only
 - `docs/spec/repository-design.md` — the authoritative design spec (Japanese); `docs/README.md`
   lists every document under `docs/`
+- `pytest.ini` — pytest settings only: test paths, and keeping `.agents/` out of collection
 - `evals/` — skill regression scenarios (cases and their inputs), currently for
   `ba0918-readability`
 - `regression-lock.json` — the content-hash lock that pins which skill and scenario contents the
