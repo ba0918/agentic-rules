@@ -16,6 +16,16 @@ examples — is a breaking change and is listed under `Changed` with a **BREAKIN
   now names "reuse before build", so it covers `ba0918-reuse` along with the other seventeen
   skills, and `plugin.json` adds `reuse` and `placement` to its keywords.
 
+### Fixed
+
+- `ba0918-scaffold` no longer contradicts itself about skills without routing metadata. Its
+  "Table agrees with reality" evidence now compares the generated table against the enumerated
+  skills that declare a valid `ba0918-routing` value, instead of requiring every enumerated skill
+  to appear in the table.
+- `ba0918-scaffold` now enumerates the shared cross-tool skill directories `~/.agents/skills/`
+  and `.agents/skills/` as well, and records each skill by its bare `name` rather than a
+  runtime's plugin-prefixed display form.
+
 ## [0.22.0] - 2026-12-07
 
 ### Changed

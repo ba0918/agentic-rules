@@ -31,8 +31,11 @@ becomes impossible rather than merely discouraged.
 
 List the skill directories your runtime loads from, and select the ones whose directory name
 begins with `ba0918-`. Cover both scopes: the personal scope (for Claude Code, `~/.claude/skills/`
-and installed plugin skill directories) and the project scope (`.claude/skills/` inside the
-repository).
+and installed plugin skill directories; the shared cross-tool directory `~/.agents/skills/`) and
+the project scope (`.claude/skills/` and `.agents/skills/` inside the repository).
+
+Record each skill by its bare `name` (`ba0918-<domain>`), never by the plugin-prefixed form a
+runtime may display.
 
 ### 2. Read the routing metadata
 
@@ -136,7 +139,8 @@ Show these outputs rather than asserting the scaffold is correct.
 - **Metadata basis**: for each generated row, the `ba0918-routing` line from that skill's
   frontmatter (for example `rg -n "ba0918-routing" <each skill directory>`).
 - **Table agrees with reality**: the set of names in the generated table compared against the set
-  of enumerated skills, with no name in one and not the other.
+  of enumerated skills that declare a valid `ba0918-routing` value, with no name in one and not
+  the other.
 - **Nothing was overwritten**: `git status --short` showing `AGENTS.md` as added, or the diff that
   was presented for a human decision instead of applied.
 - **Router reachability**: the working directory and ancestor locations checked for all three
