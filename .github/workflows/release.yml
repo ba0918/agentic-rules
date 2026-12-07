@@ -7,8 +7,13 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   release:
+    name: release
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # Creating the GitHub Release writes to the repository.
